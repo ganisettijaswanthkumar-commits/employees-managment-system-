@@ -1,0 +1,19 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Form</title>
+    <link rel="stylesheet" href="{% static 'employees/style.css' %}">
+</head>
+<body>
+<div class="container">
+    <h1>Employee Form</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn">Save</button>
+        <a href="{% url 'employee_list' %}" class="btn btn-delete">Cancel</a>
+    </form>
+</div>
+</body>
+</html>

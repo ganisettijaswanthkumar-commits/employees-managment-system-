@@ -1,0 +1,58 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employees List</title>
+    <link rel="stylesheet" href="{% static 'employees/style.css' %}">
+</head>
+<body>
+<div class="container">
+    <h1>Employees List</h1>
+    <a href="{% url 'employee_create' %}" class="btn">+ Add Employee</a>
+
+    <table>
+        <tr>
+            <th>Name</th>
+            <th>Department</th>
+            <th>Skills</th>
+            <th>Salary</th>
+            <th>Actions</th>
+        </tr>
+        {% for emp in employees %}
+        <tr>
+            <td><a href="{% url 'employee_detail' emp.pk %}">{{ emp.name }}</a></td>
+            <td>{{ emp.department.name }}</td>
+            <td>
+                {% for skill in emp.skills.all %}
+                    {{ skill.name }}{% if not forloop.last %}, {% endif %}
+                {% endfor %}
+            </td>
+            <td>₹{{ emp.salary }}</td>
+            <td>
+                <a href="{% url 'employee_update' emp.pk %}" class="btn btn-edit">Edit</a>
+                <a href="{% url 'employee_delete' emp.pk %}" class="btn btn-delete">Delete</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="5">No employees found.</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <div class="pagination">
+        {% if page_obj.has_previous %}
+            <a class="btn" href="?page=1">First</a>
+            <a class="btn" href="?page={{ page_obj.previous_page_number }}">Previous</a>
+        {% endif %}
+
+        <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+
+        {% if page_obj.has_next %}
+            <a class="btn" href="?page={{ page_obj.next_page_number }}">Next</a>
+            <a class="btn" href="?page={{ page_obj.paginator.num_pages }}">Last</a>
+        {% endif %}
+    </div>
+</div>
+</body>
+</html>
